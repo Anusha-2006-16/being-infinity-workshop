@@ -1,52 +1,43 @@
-var users=[{
-    "name":"John Doe",
-    "gender":"Male",
-    "image":"male-icon-7928.png"
-},{
-    "name":"Jane Doe",
-    "gender":"Female",
-    "image":"male-icon-7928.png"
+const users = [
+  { name: "John Doe", gender: "Male", image: "male-icon-7928.png" },
+  { name: "Jane Doe", gender: "Female", image: "male-icon-7928.png" }  
+]
+let curId = 0; 
+function updateProfileUI(name, gender, image) {
+  document.getElementById("user-image").src = image;
+  document.getElementById("user-name").textContent = name;
+  document.getElementById("user-gender").textContent = gender;
 }
 
-];
-
-var curId=0;
-function toggleUser(){
-    curId=(curId+1)%users.length;
-    var userImage=document.getElementById("user-image");
-    var userName=document.getElementById("user-name");
-    var userGender=document.getElementById("user-gender");
-
-    userImage.src=users[curId].image;
-    userName.innerHTML=users[curId].name;
-    userGender.innerHTML=users[curId].gender;
+function toggleUser() {
+  curId = (curId + 1) % users.length;
+  const user = users[curId];
+  updateProfileUI(user.name, user.gender, user.image);
 }
 
-function randomUser(){
-    fetch("https://randomuser.me/api/").then(function(res){
-        return res.json();
-    }).then(function(data){
-        var userImage=document.getElementById("user-image");
-    var userName=document.getElementById("user-name");
-    var userGender=document.getElementById("user-gender");
-        userImage.src=data.results[0].picture.large;
-        userName.innerHTML=data.results[0].name.first + " " + data.results[0].name.last;
-        userGender.innerHTML=data.results[0].gender;
-    }).catch(function(err){
-        console.log(err);
-    })
+async function randomUser() {
+  try {
+    const res = await fetch("https://randomuser.me/api/");
+    const data = await res.json();
+    const user = data.results[0];
+    
+    updateProfileUI(
+      `${user.name.first} ${user.name.last}`,
+      user.gender,
+      user.picture.large
+    );
+  } catch (err) {
+    console.error("Failed to fetch random user:", err);
+  }
 }
-function MyRandomUser(){
-       fetch("/api/users/randomuser").then(function(res){
-        return res.json();
-    }).then(function(data){
-        var userImage=document.getElementById("user-image");
-    var userName=document.getElementById("user-name");
-    var userGender=document.getElementById("user-gender");
-        userImage.src=data.image;
-        userName.innerHTML=data.name;
-        userGender.innerHTML=data.gender;
-    }).catch(function(err){
-        console.log(err);
-    })
+
+async function MyRandomUser() {
+  try {
+    const res = await fetch("/api/users/randomuser");
+    const data = await res.json();
+    
+    updateProfileUI(data.name, data.gender, data.image);
+  } catch (err) {
+    console.error("Failed to fetch local user:", err);
+  }
 }
