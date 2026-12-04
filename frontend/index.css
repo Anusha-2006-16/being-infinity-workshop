@@ -1,6 +1,9 @@
 h1{
     color: red;
 }
+body{
+    margin: 0px;
+}
 .card{
     border: 2px solid black;
     width: 400px;
@@ -23,4 +26,22 @@ img{
     background-color: burlywood;
     cursor: pointer;
 
+}
+.navbar{
+    background-color: burlywood;
+    height: 30px;
+    width: 100%;
+    border: 2px solid black;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.navbar a{
+    text-align: center;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 20px;
+    font-size: 18px;
+     
 }

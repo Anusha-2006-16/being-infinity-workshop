@@ -21,5 +21,6 @@
   "homepage": "https://github.com/Anusha-2006-16/being-infinity-workshop#readme",
   "dependencies": {
     "express": "^5.3.0"
-  }
+  },
+  "devDependencies": {}
 }
