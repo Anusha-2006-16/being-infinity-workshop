@@ -29,8 +29,20 @@ function findIndex(id){
     return-1;
 }
 
+
+
 app.get("/api/users",function(req,res){
     return res.status(200).json(users);
+})
+
+app.get("/api/users/randomuser",function(req,res){
+    if(users.length===0){
+        return res.status(404).json({
+            "message":"No Users Found"
+        })
+    }
+    var randomIndex=Math.floor(Math.random()*users.length);
+    return res.json(users[randomIndex]);
 })
 
 app.get("/api/users/:id",function(req,res){
@@ -63,6 +75,69 @@ app.post("/api/users",function(req,res){
     });
 
 })
+function randomUser(){
+    fetch("https://randomuser.me/api/").then(function(res){
+        return res.json();
+    }).then(function(data){
+        var userImage=document.getElementById("user-image");
+    var userName=document.getElementById("user-name");
+    var userGender=document.getElementById("user-gender");
+        userImage.src=data.results[0].picture.large;
+        userName.innerHTML=data.results[0].name.first + " " + data.results[0].name.last;
+        userGender.innerHTML=data.results[0].gender;
+    }).catch(function(err){
+        console.log(err);
+    })
+}
+app.get("/api/users/randomuser",function(req,res){
+    if(users.length===0){
+        return res.status(404).json({
+            "message":"No Users Found"
+        })
+    }
+    var randomIndex=Math.floor(Math.random())
+})
+
+app.patch("/api/users/:id",function(req,res){
+    if(!req.body.name || !req.body.gender){
+        return res.status(400).json({
+            "message":"Name or gender must be entered to update"
+        })
+    }
+    var id=Number(req.params.id);
+    if(findIndex(id)==-1){
+        return res.status(404).json({
+            "message":"User Not Found"
+        })
+    }
+    var index=findIndex(id);
+    var user=users[index];
+
+    user.name=(req.body.name !== "")?req.body.name:user.name;
+    user.gender=(req.body.gender !== "") ? req.body.gender : user.gender;
+    user.image=(req.body.image !== null)?req.body.image:user.image;
+    return res.status(200).json({
+        "message":"Updated User Successfully",
+        "Updated User":user
+    })
+})
+app.delete("/api/users/:id",function(req,res){
+    var id=Number(req.params.id);
+    var index=findIndex(id);
+    if(findIndex(id)=== -1){
+        return res.status(404).json({
+            "message":"User Not Found"
+        })
+    }
+
+    var user=users[id]; 
+    users.splice(index,1);
+    return res.status(200).json({
+        "message":"User Deleted"
+    })
+})
+
+
 
 app.listen(port,function(){
     console.log("Server is running on http://localhost:"+port); 
